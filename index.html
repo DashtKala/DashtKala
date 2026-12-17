@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DashtKala | نسخه آزمایشی</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+body,button,input,textarea,select{font-family:'Vazirmatn',Tahoma,Arial,sans-serif}
+
+:root{--green:#218653;--green2:#e9f5ed;--ink:#20352a;--muted:#708078;--line:#e6eee8;--bg:#f7faf7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.top{background:#173d2b;color:#eaf5ed;text-align:center;padding:7px 12px;font-size:12px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-size:21px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:#263b30}
+.search{display:flex;flex:1;background:#f3f7f4;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.search input{flex:1;min-width:0;background:transparent;border:0;padding:12px;outline:none}
+.search button,.primary{background:var(--green);color:white;padding:10px 17px;border-radius:10px}
+.nav-actions{display:flex;gap:8px}.soft{background:var(--green2);color:var(--green);padding:10px 13px;border-radius:10px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 20px}
+.hero{background:linear-gradient(110deg,#17442e,#2e8050);border-radius:20px;color:white;padding:32px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;overflow:hidden;min-height:230px}
+.hero h1{font-size:clamp(23px,4vw,36px);line-height:1.5;margin:0 0 8px}.hero p{color:#e0f0e5;margin:0 0 18px}.hero .cta{background:#fff;color:#1c6b40;padding:11px 18px;border-radius:10px;font-weight:bold}
+.hero-art{font-size:104px;text-align:center;filter:drop-shadow(0 10px 8px #1235)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.chip{background:white;border:1px solid var(--line);padding:8px 14px;border-radius:999px;color:#496052;font-size:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.section-head h2{font-size:20px;margin:0}.more{color:var(--green);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 10px;text-align:center}.cat b{display:block;font-size:26px}.cat span{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}.photo{height:142px;background:linear-gradient(135deg,#e5f1e8,#f5f8f4);display:grid;place-items:center;font-size:60px}.card-body{padding:13px}.card h3{font-size:14px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted)}.price{font-weight:bold;color:#1d6d40;margin-top:8px}.old{font-size:11px;color:#9aa69e;text-decoration:line-through;margin-right:6px}.tag{position:absolute;top:10px;right:10px;background:#fff0e8;color:#bc5b2b;border-radius:7px;padding:3px 8px;font-size:11px}.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.tiny{background:var(--green2);color:var(--green);border-radius:8px;padding:7px 9px;font-size:12px}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.store{background:white;border:1px solid var(--line);padding:16px;border-radius:15px;display:flex;gap:12px;align-items:center}.avatar{width:48px;height:48px;border-radius:13px;background:#e7f2e9;display:grid;place-items:center;font-size:25px}.store strong{font-size:14px}.verified{color:#218653;font-size:12px}
+.banner2{background:#e8f4eb;border:1px solid #d5e9da;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:12px}.banner2 h3{margin:0 0 5px}.banner2 p{margin:0;color:#607568;font-size:13px}
+footer{margin-top:42px;background:#173d2b;color:#dcece1;padding:30px 20px}.footerin{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.muted{color:#a9c2b1;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#10251999;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{background:white;border-radius:18px;padding:22px;max-width:440px;width:100%;box-shadow:0 20px 70px #0003}.dialog h3{margin-top:0}.dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:7px 0 12px}.close{float:left;background:#f0f4f1;border-radius:8px;padding:5px 10px}
+.toast{position:fixed;bottom:18px;left:18px;background:#173d2b;color:white;padding:11px 16px;border-radius:10px;display:none;z-index:20}.toast.show{display:block}
+@media(max-width:800px){.nav{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.stores{grid-template-columns:1fr}.wrap{margin:16px auto;padding:0 13px}.nav{padding:12px 13px}}
+@media(max-width:420px){.nav-actions .soft{padding:8px}.grid{gap:9px}.photo{height:112px}.card-body{padding:10px}.hero{padding:23px}}
+</style>
+</head>
+<body>
+<div class="top">بازار تخصصی ادوات کشاورزی ایران · بازار تخصصی ادوات کشاورزی ایران · نسخه آزمایشی</div>
+<header><div class="nav">
+ <div class="logo">Dasht<span>Kala</span></div>
+ <div class="search"><input id="q" placeholder="جست‌وجوی ادوات، برند یا خدمات..."><button onclick="searchProducts()">جست‌وجو</button></div>
+ <div class="nav-actions"><button class="soft" onclick="showToast('در نسخه آزمایشی، علاقه‌مندی‌ها نمایشی هستند.')">♡ علاقه‌مندی</button><button class="primary" onclick="openModal()">ورود / ثبت‌نام</button></div>
+</div></header>
+<main class="wrap">
+ <section class="hero"><div><div style="font-size:12px;color:#c9e6d2;margin-bottom:8px">انتخاب مطمئن، خرید آسان</div><h1>همه‌چیز برای کشاورزی<br>در یک بازار تخصصی</h1><p>خرید و بررسی ادوات کشاورزی، پیدا کردن خدمات و ارتباط مستقیم با فروشندگان.</p><button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button></div><div class="hero-art">🚜</div></section>
+ <div class="chips"><span class="chip">🚚 فروشندگان سراسر ایران</span><span class="chip">🛠️ خدمات تخصصی</span><span class="chip">⭐ امتیاز و نظر مشتریان</span><span class="chip">💬 ارتباط مستقیم</span></div>
+ <div class="section-head"><h2>دسته‌بندی‌ها</h2><span class="more">مشاهده همه</span></div>
+ <section class="categories">
+  <div class="cat"><b>🚜</b><span>تراکتور و تیلر</span></div><div class="cat"><b>🌾</b><span>ماشین‌آلات کاشت</span></div><div class="cat"><b>💧</b><span>آبیاری و پمپ</span></div><div class="cat"><b>🛠️</b><span>خدمات تعمیر</span></div><div class="cat"><b>📦</b><span>بقیه موارد</span></div>
+ </section>
+ <div class="section-head" id="products"><h2>محصولات پیشنهادی</h2><span class="more">نمایش همه محصولات ←</span></div>
+ <section class="grid" id="productGrid">
+  <article class="card" data-name="تراکتور باغی مدل ۲۴ اسب"><span class="tag">پیشنهاد ویژه</span><div class="photo">🚜</div><div class="card-body"><h3>تراکتور باغی مدل ۲۴ اسب</h3><div class="meta">فروشگاه کشاورز نو · آذربایجان شرقی</div><div class="price">۴۸۰,۰۰۰,۰۰۰ تومان <span class="old">۵۱۰,۰۰۰,۰۰۰</span></div><div class="card-foot"><span class="meta">★ ۴.۸</span><button class="tiny" onclick="showToast('این محصول در نسخه آزمایشی به سبد اضافه شد.')">افزودن به سبد</button></div></div></article>
+  <article class="card" data-name="سمپاش پشت تراکتوری ۴۰۰ لیتری"><div class="photo">💦</div><div class="card-body"><h3>سمپاش پشت تراکتوری ۴۰۰ لیتری</h3><div class="meta">آذران ماشین · اردبیل</div><div class="price">۶۵,۰۰۰,۰۰۰ تومان</div><div class="card-foot"><span class="meta">★ ۴.۶</span><button class="tiny" onclick="showToast('این محصول در نسخه آزمایشی به سبد اضافه شد.')">افزودن به سبد</button></div></div></article>
+  <article class="card" data-name="تیلر کشاورزی دیزلی"><span class="tag">جدید</span><div class="photo">⚙️</div><div class="card-body"><h3>تیلر کشاورزی دیزلی</h3><div class="meta">ابزار سبز · گیلان</div><div class="price">۸۹,۰۰۰,۰۰۰ تومان</div><div class="card-foot"><span class="meta">★ ۴.۷</span><button class="tiny" onclick="showToast('این محصول در نسخه آزمایشی به سبد اضافه شد.')">افزودن به سبد</button></div></div></article>
+  <article class="card" data-name="پمپ آب کشاورزی"><div class="photo">🚿</div><div class="card-body"><h3>پمپ آب کشاورزی</h3><div class="meta">تجهیزات دشت · فارس</div><div class="price">۲۲,۵۰۰,۰۰۰ تومان</div><div class="card-foot"><span class="meta">★ ۴.۵</span><button class="tiny" onclick="showToast('این محصول در نسخه آزمایشی به سبد اضافه شد.')">افزودن به سبد</button></div></div></article>
+ </section>
+ <div class="section-head"><h2>فروشگاه‌های برتر</h2><span class="more">همه فروشگاه‌ها ←</span></div>
+ <section class="stores">
+  <div class="store"><div class="avatar">🌱</div><div><strong>کشاورز نو <span class="verified">✓ تأییدشده</span></strong><div class="meta">تبریز · ★ ۴.۹ · ۳۲ محصول</div></div></div>
+  <div class="store"><div class="avatar">🚜</div><div><strong>آذران ماشین</strong><div class="meta">اردبیل · ★ ۴.۸ · ۲۱ محصول</div></div></div>
+  <div class="store"><div class="avatar">🌿</div><div><strong>ابزار سبز</strong><div class="meta">رشت · ★ ۴.۷ · ۱۸ محصول</div></div></div>
+ </section>
+ <section class="banner2"><div><h3>دنبال خدمات تعمیر و نگهداری هستید؟</h3><p>تعمیرکارها و سرویس‌کارهای فعال در شهر خود را پیدا کنید.</p></div><button class="primary" onclick="showToast('بخش خدمات در نسخه نمایشی است.')">مشاهده خدمات</button></section>
+ <div class="section-head"><h2>مجله کشاورزی</h2><span class="more">مطالب بیشتر ←</span></div>
+ <section class="grid">
+  <article class="card"><div class="photo">🌱</div><div class="card-body"><h3>راهنمای انتخاب ادوات مناسب باغ</h3><div class="meta">آموزش و راهنمای خرید</div></div></article>
+  <article class="card"><div class="photo">🧰</div><div class="card-body"><h3>نکات نگهداری ماشین‌آلات کشاورزی</h3><div class="meta">تعمیر و نگهداری</div></div></article>
+ </section>
+</main>
+<footer><div class="footerin"><div><div class="logo" style="color:#a9dfb9">DashtKala</div><div class="muted">بازار تخصصی ادوات و خدمات کشاورزی</div></div><div class="muted">درباره ما　 |　 راهنمای خرید　 |　 تماس با ما</div><div class="muted">© DashtKala · نسخه آزمایشی</div></div></footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">بستن</button><h3>ورود یا ساخت حساب کاربری</h3><p class="meta">برای نسخه واقعی، ورود با شماره موبایل و کد پیامکی فعال می‌شود.</p><label>شماره موبایل</label><input placeholder="09xxxxxxxxx" inputmode="numeric"><button class="primary" style="width:100%" onclick="showToast('ورود پیامکی در نسخه آزمایشی فعال نیست.');closeModal()">ادامه</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2600)}
+function openModal(){document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function searchProducts(){let q=document.getElementById('q').value.trim();let cards=[...document.querySelectorAll('#productGrid .card')];let n=0;cards.forEach(c=>{let ok=!q||c.dataset.name.includes(q);c.style.display=ok?'':'none';if(ok)n++});showToast(q?(n?`${n} محصول پیدا شد.`:'محصولی با این عبارت پیدا نشد.'):'نمایش همه محصولات')}
+</script>
+</body></html>
