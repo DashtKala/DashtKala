@@ -186,7 +186,7 @@
       const phone=normalizeIranPhone(document.getElementById('authPhone').value);
       const password=document.getElementById('authPassword').value;
       const full_name=document.getElementById('authName').value.trim();
-      if(!/^\\+?[0-9]{10,15}$/.test(phone.replace(/[\\s()-]/g,''))) return showNotice("شماره موبایل را با کد کشور یا به‌صورت 09xxxxxxxxx وارد کن.");
+      if(!/^\+989\d{9}$/.test(phone)) return showNotice("شماره موبایل معتبر نیست. شماره را با 09 وارد کن.");
       if(password.length<6) return showNotice("رمز عبور باید حداقل ۶ کاراکتر باشد.");
       if(!full_name) return showNotice("نام نمایشی را وارد کن.");
       const {data,error}=await db.auth.signUp({phone,password,options:{data:{full_name}}});
@@ -201,7 +201,7 @@
       }
     }
     async function signIn(){
-      const phone=document.getElementById('authPhone').value.trim().replace(/[\\s()-]/g,'');
+      const phone=normalizeIranPhone(document.getElementById('authPhone').value);
       const password=document.getElementById('authPassword').value;
       if(!phone||!password) return showNotice("شماره موبایل و رمز عبور را وارد کن.");
       const {data,error}=await db.auth.signInWithPassword({phone,password});
