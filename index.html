@@ -139,7 +139,7 @@
     function showNotice(message){ alert(message); }
     async function loadListings(){
       const {data,error}=await db.from('listings')
-        .select('id,title,description,price,province,city,images,created_at,categories(name),profiles(full_name)')
+        .select('id,title,description,price,province,city,images,created_at,categories(name),profiles!listings_user_id_fkey(full_name)')
         .eq('status','active').order('created_at',{ascending:false}).limit(100);
       if(error){ console.error(error); showNotice("دریافت آگهی‌ها انجام نشد: "+error.message); return; }
       liveListings=(data||[]).map(x=>({
